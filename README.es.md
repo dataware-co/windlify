@@ -82,6 +82,8 @@ Si tu asistente solo abre programas locales, usa esto:
 
 Aquí el token también es opcional. Va en `"env": {"WINDLIFY_TOKEN": "wl_…"}`, o en la dirección si tu asistente no acepta otra cosa: `https://windlify.com/mcp?token=wl_…`.
 
+Para dejar fijos tus propios límites, como rachas de hasta 35 km/h, agrégalos a la misma dirección: `https://windlify.com/mcp?gustKmh.max=35`. En el programa local, pon esa dirección en `WINDLIFY_MCP`. [Cómo funciona](https://docs.windlify.com/es/guides/your-own-limits).
+
 Después pregunta: «¿Qué días de las próximas dos semanas están buenos para pescar en La Paz?»
 
 ## Antes de usarlo

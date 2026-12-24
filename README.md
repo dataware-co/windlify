@@ -82,6 +82,8 @@ If your assistant only starts local programs, use this instead:
 
 Your token is optional here too. Put it in `"env": {"WINDLIFY_TOKEN": "wl_…"}`, or in the address if your assistant takes nothing else: `https://windlify.com/mcp?token=wl_…`.
 
+To keep your own limits, such as gusts of up to 35 km/h, add them to the same address: `https://windlify.com/mcp?gustKmh.max=35`. For the local program, put that address in `WINDLIFY_MCP`. [How it works](https://docs.windlify.com/guides/your-own-limits).
+
 Then ask: "Which days in the next two weeks are good for fishing in La Paz?"
 
 ## Before you use it
