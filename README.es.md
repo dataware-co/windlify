@@ -2,7 +2,7 @@
 
 ¿El sábado en la mañana está bueno para pescar en La Paz? Windlify contesta eso para 47 actividades al aire libre en más de 600 lugares de México: mañana, tarde y noche, a 14 días.
 
-Cuenta cuántas de 82 simulaciones del clima cumplen los límites de cada actividad, agrega los avisos oficiales vigentes y dice qué nadie revisó. Es gratis y no pide llave.
+Cuenta cuántas de 82 simulaciones del clima cumplen los límites de cada actividad, agrega los avisos oficiales vigentes y dice qué nadie revisó. Es gratis y funciona sin cuenta.
 
 Windlify es de [Dataware](https://dataware.co), inteligencia continua para un mundo que cambia. Es la imagen viva que Dataware tiene del aire libre.
 
@@ -27,7 +27,7 @@ npm install windlify
 ```js
 import {load} from 'windlify';
 
-const w = await load();   // todo México en una sola consulta, unos 60 KB
+const w = await load();   // todo México en una sola consulta, unos 65 KB
 
 // Un lugar, una actividad, media jornada
 w.at('la-paz', 'pesca', '2026-12-26', 'morning');   // {verdict: 'g', share: 90, odds: 80, why: null}
@@ -42,6 +42,12 @@ w.map('surf', '2026-12-26', 'morning');
 `w.table.legend.activities` trae cada actividad con su nombre en español e inglés, y `w.places` trae cada lugar con sus coordenadas.
 
 No tiene dependencias. Funciona en Node 20.3 o posterior y en el navegador. Vuelve a leerla cada 10 minutos cuando mucho.
+
+Con un [token gratis](https://docs.windlify.com/es/tokens) puedes hacer más consultas y ver tu uso. Déjalo en tu servidor:
+
+```js
+const w = await load({token: process.env.WINDLIFY_TOKEN});
+```
 
 Cada media jornada es una letra:
 
@@ -74,13 +80,15 @@ Si tu asistente solo abre programas locales, usa esto:
 }
 ```
 
+Aquí el token también es opcional. Va en `"env": {"WINDLIFY_TOKEN": "wl_…"}`, o en la dirección si tu asistente no acepta otra cosa: `https://windlify.com/mcp?token=wl_…`.
+
 Después pregunta: «¿Qué días de las próximas dos semanas están buenos para pescar en La Paz?»
 
 ## Antes de usarlo
 
 No es un pronóstico oficial. Los límites son de Windlify y la autoridad local tiene la última palabra. En parapente, cañonismo, ríos y otras actividades solo descarta días por clima. Nunca da permiso para salir.
 
-La [guía](https://windlify.com/developers?lang=es) tiene todas las direcciones, qué tan seguido se cumplieron los anuncios y cómo se lee cada respuesta.
+La [documentación](https://docs.windlify.com/es) tiene todas las direcciones y herramientas, qué tan seguido se cumplieron los anuncios y cómo se lee cada respuesta.
 
 ## Créditos
 

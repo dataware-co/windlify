@@ -4,6 +4,7 @@
 import {createInterface} from 'node:readline';
 
 const SERVER = process.env.WINDLIFY_MCP || 'https://windlify.com/mcp';
+const TOKEN = process.env.WINDLIFY_TOKEN?.trim(); // optional, from https://docs.windlify.com/tokens
 const VERSION = 'io.modelcontextprotocol/protocolVersion';
 const NAMED = {'tools/call': 'name', 'prompts/get': 'name', 'resources/read': 'uri'};
 const inFlight = new Map();
@@ -33,6 +34,7 @@ async function send(message) {
         'Content-Type': 'application/json',
         Accept: 'application/json, text/event-stream',
         'User-Agent': 'windlify-npm',
+        ...(TOKEN && {Authorization: `Bearer ${TOKEN}`}),
         ...(version && {'MCP-Protocol-Version': version}),
         ...(modern && {'Mcp-Method': method}),
         ...(modern && name && {'Mcp-Name': headerValue(name)}),

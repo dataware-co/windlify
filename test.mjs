@@ -4,7 +4,7 @@ import {spawn} from 'node:child_process';
 import {createServer} from 'node:http';
 import {readFileSync} from 'node:fs';
 import {createInterface} from 'node:readline';
-import {parse} from './index.js';
+import {load, parse} from './index.js';
 
 const read = file => JSON.parse(readFileSync(new URL(file, import.meta.url)));
 const VERSION = 'io.modelcontextprotocol/protocolVersion';
@@ -27,6 +27,26 @@ test('the reader answers what is good, where and when', () => {
   assert.equal(w.good().length, 3);
 });
 
+test('the token travels in a header, and only when there is one', async () => {
+  const seen = [];
+  const server = createServer((request, response) => {
+    seen.push(request.headers.authorization);
+    const refused = request.headers.authorization === 'Bearer wl_no';
+    response.writeHead(refused ? 401 : 200, {'content-type': 'application/json'});
+    response.end(refused ? '{"error":"invalid_token","message":{"es":"No existe.","en":"This token does not exist."}}' : '{"from":"2026-12-24","legend":{"why":{},"activities":{}},"places":[]}');
+  });
+  await new Promise(done => server.listen(0, '127.0.0.1', done));
+  const url = `http://127.0.0.1:${server.address().port}`;
+  try {
+    assert.deepEqual((await load(url)).places, []);
+    assert.deepEqual((await load({url})).places, []);
+    assert.deepEqual((await load({url, token: undefined})).places, []);
+    assert.deepEqual((await load({url, token: 'wl_yes'})).places, []);
+    await assert.rejects(load({url, token: 'wl_no'}), {message: 'Windlify: This token does not exist.'});
+    assert.deepEqual(seen, [undefined, undefined, undefined, 'Bearer wl_yes', 'Bearer wl_no']);
+  } finally { server.closeAllConnections(); server.close(); }
+});
+
 test('the three files name the same version and the same server', () => {
   const pack = read('package.json'), server = read('server.json');
   assert.equal(server.version, pack.version);
@@ -36,7 +56,7 @@ test('the three files name the same version and the same server', () => {
 });
 
 // A pretend server that answers in every way the real one can.
-async function bridge(use) {
+async function bridge(use, env = {}) {
   const seen = [];
   const server = createServer(async (request, response) => {
     let body = ''; for await (const piece of request) body += piece;
@@ -51,7 +71,7 @@ async function bridge(use) {
     return message.method === 'initialize' ? reply(200, 'text/event-stream', `event: message\ndata: ${answer}\n\n`) : reply(200, 'application/json', answer);
   });
   await new Promise(done => server.listen(0, '127.0.0.1', done));
-  const child = spawn(process.execPath, [new URL('mcp.js', import.meta.url).pathname], {env: {...process.env, WINDLIFY_MCP: `http://127.0.0.1:${server.address().port}`}});
+  const child = spawn(process.execPath, [new URL('mcp.js', import.meta.url).pathname], {env: {...process.env, WINDLIFY_TOKEN: '', ...env, WINDLIFY_MCP: `http://127.0.0.1:${server.address().port}`}});
   const lines = createInterface({input: child.stdout})[Symbol.asyncIterator]();
   const say = message => child.stdin.write((typeof message === 'string' ? message : JSON.stringify({jsonrpc: '2.0', ...message})) + '\n');
   try {
@@ -69,6 +89,11 @@ test('the bridge speaks with older assistants', () => bridge(async ({seen, say, 
   assert.equal(seen.at(-1).headers['mcp-protocol-version'], '2025-06-18');
   assert.equal(seen.at(-1).headers['mcp-method'], undefined);
 }));
+
+test('the bridge sends the token from the environment', async () => {
+  await bridge(async ({seen, ask}) => { await ask({id: 1, method: 'tools/list'}); assert.equal(seen.at(-1).headers.authorization, undefined); });
+  await bridge(async ({seen, ask}) => { await ask({id: 1, method: 'tools/list'}); assert.equal(seen.at(-1).headers.authorization, 'Bearer wl_yes'); }, {WINDLIFY_TOKEN: ' wl_yes '});
+});
 
 test('the bridge adds the headers of the 2026-07-28 revision', () => bridge(async ({seen, ask}) => {
   await ask({id: 1, method: 'tools/call', params: {name: 'get_brief', _meta: {[VERSION]: '2026-07-28'}}});

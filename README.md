@@ -2,7 +2,7 @@
 
 Is Saturday morning good for fishing in La Paz? Windlify answers that for 47 outdoor activities at more than 600 places in Mexico: morning, afternoon and night, 14 days ahead.
 
-It counts how many of 82 weather simulations stay within the limits of each activity, adds the official warnings in force, and says what nobody checked. It is free and needs no key.
+It counts how many of 82 weather simulations stay within the limits of each activity, adds the official warnings in force, and says what nobody checked. It is free, and it works without an account.
 
 Windlify is by [Dataware](https://dataware.co), continuous intelligence for a changing world. It is Dataware's live picture of the outdoors.
 
@@ -27,7 +27,7 @@ npm install windlify
 ```js
 import {load} from 'windlify';
 
-const w = await load();   // all of Mexico in one request, about 60 KB
+const w = await load();   // all of Mexico in one request, about 65 KB
 
 // One place, one activity, one half day
 w.at('la-paz', 'pesca', '2026-12-26', 'morning');   // {verdict: 'g', share: 90, odds: 80, why: null}
@@ -42,6 +42,12 @@ w.map('surf', '2026-12-26', 'morning');
 `w.table.legend.activities` has every activity with its name in Spanish and English, and `w.places` has every place with its coordinates.
 
 It has no dependencies. It works in Node 20.3 or later and in the browser. Read it again every 10 minutes at most.
+
+With a [free token](https://docs.windlify.com/tokens) you can make more requests and see your use. Keep it on your server:
+
+```js
+const w = await load({token: process.env.WINDLIFY_TOKEN});
+```
 
 Each half day is one letter:
 
@@ -74,13 +80,15 @@ If your assistant only starts local programs, use this instead:
 }
 ```
 
+Your token is optional here too. Put it in `"env": {"WINDLIFY_TOKEN": "wl_…"}`, or in the address if your assistant takes nothing else: `https://windlify.com/mcp?token=wl_…`.
+
 Then ask: "Which days in the next two weeks are good for fishing in La Paz?"
 
 ## Before you use it
 
 It is not an official forecast. The limits are Windlify's own, and the local authority has the last word. For paragliding, canyoning, rivers and other activities it only rules days out because of weather. It never clears one.
 
-The [guide](https://windlify.com/developers) has every endpoint, how often announcements came true and what each answer means.
+The [documentation](https://docs.windlify.com) has every endpoint and tool, how often announcements came true and what each answer means.
 
 ## Credits
 

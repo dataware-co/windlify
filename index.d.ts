@@ -69,5 +69,10 @@ export interface Windlify {
 export const URL_VERDICTS: string;
 export function distanceKm(lat1: number, lng1: number, lat2: number, lng2: number): number;
 export function parse(table: any): Windlify;
-/** One request, about 60 KB. */
-export function load(url?: string): Promise<Windlify>;
+export interface Options {
+  /** Your free token, from https://docs.windlify.com/tokens. Without it you can make fewer requests. Keep it on your server. */
+  token?: string;
+  url?: string;
+}
+/** One request, about 65 KB. */
+export function load(options?: Options | string): Promise<Windlify>;

@@ -1,8 +1,8 @@
-// Windlify en una sola lectura: qué conviene hacer hoy y los próximos 14 días en México. Sin llave ni dependencias.
-// Windlify in one read: what is worth doing in Mexico today and over the next 14 days. No key, no dependencies.
+// Windlify en una sola lectura: qué conviene hacer hoy y los próximos 14 días en México. Sin dependencias; el token es opcional.
+// Windlify in one read: what is worth doing in Mexico today and over the next 14 days. No dependencies; the token is optional.
 //
 //   import {load} from 'windlify';
-//   const w=await load();
+//   const w=await load({token:process.env.WINDLIFY_TOKEN});   // o load(), sin token / or load(), without one
 //   w.at('la-paz','pesca','2026-12-26','morning')            // {verdict:'g',share:90,odds:80,why:null}
 //   w.good({activity:'senderismo',days:3,lat:25.67,lng:-100.31,km:100})   // lo bueno cerca, por fecha y distancia
 //   w.map('surf','2026-12-26','morning')                     // {lugar: letra}, para pintar un mapa / to colour a map
@@ -40,4 +40,9 @@ export function parse(table){
   }
   return {table,places:[...places.values()],place:id=>places.get(id)||null,at,map,good};
 }
-export async function load(url=URL_VERDICTS){const r=await fetch(url);if(!r.ok)throw Error('Windlify: '+r.status);return parse(await r.json())}
+/** Una consulta, unos 65 KB. Una cadena es la dirección, como antes / one request, about 65 KB. A string is the address, as before. */
+export async function load(options={}){
+  const {url=URL_VERDICTS,token}=typeof options==='string'?{url:options}:options,r=await fetch(url,token?{headers:{Authorization:'Bearer '+token}}:{});
+  if(r.ok)return parse(await r.json());
+  const e=await r.json().catch(()=>null);throw Error('Windlify: '+(e?.message?.en||r.status));
+}

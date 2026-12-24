@@ -3,8 +3,8 @@
   "name": "io.github.dataware-co/windlify",
   "title": "Windlify",
   "description": "Which half days suit an outdoor activity, 14 days ahead, with the evidence and measured hit rates.",
-  "version": "1.5.0",
-  "websiteUrl": "https://windlify.com/developers",
+  "version": "1.6.0",
+  "websiteUrl": "https://docs.windlify.com",
   "repository": {
     "url": "https://github.com/dataware-co/windlify",
     "source": "github"
@@ -19,17 +19,33 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://windlify.com/mcp"
+      "url": "https://windlify.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional. \"Bearer\" and your free token, for more requests. Get one at https://docs.windlify.com/tokens",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
     }
   ],
   "packages": [
     {
       "registryType": "npm",
       "identifier": "windlify",
-      "version": "1.5.0",
+      "version": "1.6.0",
       "transport": {
         "type": "stdio"
-      }
+      },
+      "environmentVariables": [
+        {
+          "name": "WINDLIFY_TOKEN",
+          "description": "Optional. Your free token, for more requests. Get one at https://docs.windlify.com/tokens",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
     }
   ]
 }

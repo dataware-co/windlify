@@ -1,6 +1,6 @@
 {
   "name": "windlify",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "mcpName": "io.github.dataware-co/windlify",
   "description": "Which half days are good for fishing, surfing, hiking and 44 more outdoor activities, 14 days ahead. A reader for programs and an MCP server for assistants. By Dataware.",
   "type": "module",
@@ -37,7 +37,7 @@
     "type": "git",
     "url": "git+https://github.com/dataware-co/windlify.git"
   },
-  "homepage": "https://windlify.com/developers",
+  "homepage": "https://docs.windlify.com",
   "bugs": {
     "url": "https://github.com/dataware-co/windlify/issues"
   },
