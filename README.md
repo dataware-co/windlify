@@ -27,7 +27,7 @@ npm install windlify
 ```js
 import {load} from 'windlify';
 
-const w = await load();   // all of Mexico in one request, about 50 KB
+const w = await load();   // all of Mexico in one request, about 60 KB
 
 // One place, one activity, one half day
 w.at('la-paz', 'pesca', '2026-12-26', 'morning');   // {verdict: 'g', share: 90, odds: 80, why: null}
