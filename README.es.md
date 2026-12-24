@@ -8,6 +8,16 @@ Windlify es de [Dataware](https://dataware.co), inteligencia continua para un mu
 
 [In English](README.md)
 
+| | |
+| --- | --- |
+| **Observa** | El aire libre en México: clima, mar, ríos y avisos oficiales |
+| **Conserva** | Cada lugar con sus actividades, temporada, acceso y cierres; qué cambió después de cada pronóstico; cómo resultó cada anuncio |
+| **Qué tan al día** | Un pronóstico nuevo al día de cada centro. Los avisos oficiales, cada 20 minutos. Cada respuesta lleva su fecha |
+| **Qué tan seguro** | Cuántas simulaciones coinciden y qué tan seguido se cumplieron los anuncios como ese |
+| **Qué no sabe** | Cada actividad dice qué no revisó nadie. Un dato que falta nunca es un buen día |
+| **Quién decide** | La autoridad local y quien opera el lugar |
+| **Cómo se usa** | npm, MCP, [HTTP](https://windlify.com/openapi.json) y un [mapa](https://windlify.com/?lang=es) |
+
 ## En tu programa
 
 ```sh

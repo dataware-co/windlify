@@ -8,6 +8,16 @@ Windlify is by [Dataware](https://dataware.co), continuous intelligence for a ch
 
 [En español](README.es.md)
 
+| | |
+| --- | --- |
+| **Watches** | The outdoors in Mexico: weather, sea, rivers and official warnings |
+| **Keeps** | Every place with its activities, season, access and closures; what changed after each forecast; how each announcement turned out |
+| **How fresh** | One new forecast a day from each weather centre. Official warnings every 20 minutes. Every answer carries its date |
+| **How sure** | How many simulations agree, and how often announcements like that one came true |
+| **What it does not know** | Each activity lists what nobody checked. A missing value is never a good day |
+| **Who decides** | The local authority and whoever runs the place |
+| **Reach it by** | npm, MCP, [HTTP](https://windlify.com/openapi.json) and a [map](https://windlify.com) |
+
 ## In your program
 
 ```sh
