@@ -1,0 +1,59 @@
+{
+  "name": "windlify",
+  "version": "1.5.0",
+  "mcpName": "io.github.dataware-co/windlify",
+  "description": "Which half days are good for fishing, surfing, hiking and 44 more outdoor activities, 14 days ahead. A reader for programs and an MCP server for assistants. By Dataware.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "types": "./index.d.ts",
+  "bin": {
+    "windlify": "mcp.js"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "mcp.js",
+    "README.es.md",
+    "NOTICE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20.3"
+  },
+  "scripts": {
+    "test": "node --test",
+    "prepublishOnly": "node --test"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dataware-co/windlify.git"
+  },
+  "homepage": "https://windlify.com/developers",
+  "bugs": {
+    "url": "https://github.com/dataware-co/windlify/issues"
+  },
+  "keywords": [
+    "weather",
+    "outdoor",
+    "forecast",
+    "ensemble",
+    "mexico",
+    "surf",
+    "fishing",
+    "hiking",
+    "mcp",
+    "mcp-server",
+    "dataware"
+  ],
+  "author": "Dataware (https://dataware.co)",
+  "license": "Apache-2.0"
+}

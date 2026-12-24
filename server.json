@@ -1,0 +1,35 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.dataware-co/windlify",
+  "title": "Windlify",
+  "description": "Which half days suit an outdoor activity, 14 days ahead, with the evidence and measured hit rates.",
+  "version": "1.5.0",
+  "websiteUrl": "https://windlify.com/developers",
+  "repository": {
+    "url": "https://github.com/dataware-co/windlify",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://windlify.com/icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://windlify.com/mcp"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "windlify",
+      "version": "1.5.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
